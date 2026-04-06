@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zavod Nazorati</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .app-card { background: white; width: 100%; max-width: 400px; padding: 20px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #0088cc; }
+        input, select, button { width: 100%; padding: 15px; margin: 10px 0; border-radius: 12px; border: 1px solid #ddd; box-sizing: border-box; font-size: 16px; }
+        button { background: #0088cc; color: white; border: none; font-weight: bold; cursor: pointer; }
+        .success { color: green; text-align: center; display: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="app-card">
+    <h2>🏭 Zavod Nazorati</h2>
+    <input type="text" id="p_name" placeholder="Mahsulot nomi">
+    <input type="number" id="p_count" placeholder="Soni (dona)">
+    <select id="p_status">
+        <option value="Tayyor">✅ Tayyor</option>
+        <option value="Jarayonda">🛠 Jarayonda</option>
+        <option value="Sotildi">💰 Sotildi</option>
+    </select>
+    <button onclick="sendData()">YUBORISH</button>
+    <p id="msg" class="success">Botga yuborildi! ✅</p>
+</div>
+
+<script>
+    function sendData() {
+        // BU YERGA O'ZINGIZNI MA'LUMOTLARINGIZNI QO'YING:
+        const token = "8692849248:AAFMBWrp2M7MocYb8jgQ2IIwtOloC9l-wO0"; 
+        const chat_id = "7234894395";
+
+        const name = document.getElementById('p_name').value;
+        const count = document.getElementById('p_count').value;
+        const status = document.getElementById('p_status').value;
+
+        if(!name || !count) { alert("To'ldiring!"); return; }
+
+        const text = `📦 *Mahsulot:* ${name}%0A🔢 *Soni:* ${count} ta%0A📍 *Holat:* ${status}`;
+        const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${text}&parse_mode=Markdown`;
+
+        fetch(url).then(res => {
+            if(res.ok) {
+                document.getElementById('msg').style.display = "block";
+                document.getElementById('p_name').value = "";
+                document.getElementById('p_count').value = "";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
